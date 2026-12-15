@@ -4,13 +4,12 @@ services:
     runtime: node
     plan: free
     rootDir: backend
-    buildCommand: npm install && npm run build && npm run seed
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
+    healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 4000
       - key: JWT_SECRET
         generateValue: true
       - key: AGENT_JWT_SECRET
@@ -23,11 +22,12 @@ services:
     runtime: node
     plan: free
     rootDir: mcp-server
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
+    healthCheckPath: /health
     envVars:
-      - key: MCP_PORT
-        value: 4100
+      - key: NODE_ENV
+        value: production
       - key: MCP_TRANSPORT
         value: http
       - key: BACKEND_API_URL
@@ -44,7 +44,7 @@ services:
     name: nike-d2c-frontend
     runtime: static
     rootDir: frontend
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL

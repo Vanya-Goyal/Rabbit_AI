@@ -10,7 +10,7 @@ const rawBackend = process.env.BACKEND_API_URL || 'http://localhost:4000';
 const normalizedBackend = (rawBackend.startsWith('http') ? rawBackend : `https://${rawBackend}`).replace(/\/$/, '');
 
 export const mcpConfig = {
-  port: parseInt(process.env.MCP_PORT || '4100', 10),
+  port: parseInt(process.env.PORT || process.env.MCP_PORT || '4100', 10),
   transport: process.env.MCP_TRANSPORT || 'http',
   backendUrl: normalizedBackend,
   agentId: process.env.MCP_AGENT_ID || 'agent-manager-01',
