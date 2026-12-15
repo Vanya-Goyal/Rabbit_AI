@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Bot, KeyRound, Server, Play, ShieldAlert, CheckCircle2, Copy, Check } from 'lucide-react';
-import { callMcpEndpoint } from '../api';
+import { API_BASE, callMcpEndpoint } from '../api';
 
 const AGENT_PRESETS = [
   {
@@ -36,7 +36,7 @@ export const AgentMcpPortal: React.FC<{ onDataMutated: () => void }> = ({ onData
   const [mcpArgsText, setMcpArgsText] = useState('{}');
 
   useEffect(() => {
-    fetch('/api/agent/manifest')
+    fetch(`${API_BASE}/api/agent/manifest`)
       .then((r) => r.json())
       .then((d) => setJsonOutput(JSON.stringify(d, null, 2)))
       .catch(() => {});
@@ -44,7 +44,7 @@ export const AgentMcpPortal: React.FC<{ onDataMutated: () => void }> = ({ onData
 
   const handleAgentLogin = async () => {
     setStatusMsg(null);
-    const res = await fetch('/api/agent/auth/login', {
+    const res = await fetch(`${API_BASE}/api/agent/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ agent_id: agentId, api_key: apiKey }),
@@ -65,7 +65,7 @@ export const AgentMcpPortal: React.FC<{ onDataMutated: () => void }> = ({ onData
       setStatusMsg({ ok: false, text: 'Authenticate an Agent first to obtain an Agent JWT.' });
       return;
     }
-    const res = await fetch(endpoint, {
+    const res = await fetch(`${API_BASE}${endpoint}`, {
       headers: agentToken ? { Authorization: `Bearer ${agentToken}` } : {},
     });
     const data = await res.json();

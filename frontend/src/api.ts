@@ -52,9 +52,19 @@ export interface AuditLog {
   created_at: string;
 }
 
-const normalizeBase = (v?: string) => (v ? (v.startsWith('http') ? v : `https://${v}`).replace(/\/$/, '') : '');
-const API_BASE = normalizeBase(import.meta.env.VITE_API_URL);
-const MCP_BASE = normalizeBase(import.meta.env.VITE_MCP_URL);
+const normalizeBase = (v?: string) => {
+  if (!v) return '';
+  let host = v.trim().replace(/\/$/, '');
+  if (!host.startsWith('http')) {
+    if (!host.includes('.') && !host.startsWith('localhost')) {
+      host = `${host}.onrender.com`;
+    }
+    host = `https://${host}`;
+  }
+  return host;
+};
+export const API_BASE = normalizeBase(import.meta.env.VITE_API_URL);
+export const MCP_BASE = normalizeBase(import.meta.env.VITE_MCP_URL);
 
 export function getToken(): string | null {
   return localStorage.getItem('nike_admin_token');
